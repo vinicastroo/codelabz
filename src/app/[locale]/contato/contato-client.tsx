@@ -47,7 +47,7 @@ export default function ContatoPageClient() {
   }
 
   return (
-    <motion.main initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="bg-codelabz-light">
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="bg-codelabz-light">
       <section className="relative overflow-hidden bg-codelabz-dark pb-20 pt-32 lg:pb-28 lg:pt-40">
         <div
           className="absolute inset-0 opacity-[0.035]"
@@ -154,6 +154,6 @@ export default function ContatoPageClient() {
           </div>
         </div>
       </section>
-    </motion.main>
+    </motion.div>
   )
 }

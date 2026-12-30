@@ -57,7 +57,7 @@ export default function ServicosPageClient() {
   ]
 
   return (
-    <motion.main initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
       <header className="relative overflow-hidden bg-codelabz-dark pb-24 pt-36 lg:pb-32 lg:pt-44">
         <div
           className="absolute inset-0 opacity-[0.035]"
@@ -170,6 +170,6 @@ export default function ServicosPageClient() {
       </section>
 
       <Cta />
-    </motion.main>
+    </motion.div>
   )
 }

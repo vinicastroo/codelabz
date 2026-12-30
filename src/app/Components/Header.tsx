@@ -1,7 +1,7 @@
 'use client'
 
 import { Rocket, ArrowRight, Gauge, Layers3, MonitorSmartphone } from 'lucide-react'
-import Link from 'next/link'
+import { Link } from '@/i18n/navigation'
 import { motion } from 'framer-motion'
 import { useTranslations } from 'next-intl'
 import { LightBeams } from './LightBeams'

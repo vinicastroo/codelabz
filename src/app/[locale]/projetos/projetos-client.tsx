@@ -44,7 +44,7 @@ export default function ProjetosPageClient() {
         </div>
       </header>
 
-      <main className="bg-codelabz-dark pb-24 lg:pb-32">
+      <div className="bg-codelabz-dark pb-24 lg:pb-32">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:auto-rows-[360px] lg:gap-6">
             {orderedProjects.map((source) => {
@@ -69,7 +69,7 @@ export default function ProjetosPageClient() {
             })}
           </div>
         </div>
-      </main>
+      </div>
 
       <Cta />
     </motion.div>

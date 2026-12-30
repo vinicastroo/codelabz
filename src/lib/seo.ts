@@ -41,6 +41,11 @@ export function buildAlternates(locale: Locale, path: string = '') {
   }
 }
 
+/** Versão JPG leve (1200x630) do banner em /public/og, para prévias de link. */
+export function ogImage(banner: string) {
+  return { url: `/og${banner.replace(/\.png$/, '.jpg')}`, width: 1200, height: 630 }
+}
+
 export function buildOpenGraph({
   locale,
   path,
@@ -184,6 +189,7 @@ export function articleJsonLd({
       '@id': absoluteUrl(locale, `/blog/${slug}`),
     },
     headline: title,
+    inLanguage: locale === 'pt' ? 'pt-BR' : 'en',
     description,
     image: image.startsWith('http') ? image : `${SITE_URL}${image}`,
     datePublished,
@@ -191,6 +197,7 @@ export function articleJsonLd({
     author: {
       '@type': 'Organization',
       name: authorName,
+      url: SITE_URL,
     },
     publisher: {
       '@id': `${SITE_URL}/#organization`,
