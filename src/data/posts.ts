@@ -10,9 +10,158 @@ export type Post = {
   readTime: string
   author: string
   image: string
+  /** Perguntas frequentes: aparecem no fim do artigo e nos dados estruturados. */
+  faq?: { question: string; answer: string }[]
 }
 
 export const posts: Post[] = [
+  {
+    slug: 'quanto-custa-um-site-profissional-em-2026',
+    title: 'Quanto custa um site profissional em 2026? O que define o preço',
+    metaTitle: 'Quanto Custa um Site Profissional em 2026?',
+    excerpt:
+      'O preço de um site depende do escopo. Veja os seis fatores que formam o valor, o que informar no pedido de orçamento e como comparar propostas.',
+    date: '2026-12-30',
+    category: 'Guias',
+    readTime: '5 min',
+    author: 'Equipe Codelabz',
+    image: '/banner-blog-preco-site.png',
+    content: `
+      <p><strong>Não existe um preço único para um site profissional: o valor depende do escopo.</strong> O que mais pesa é a quantidade de telas diferentes, o nível de personalização do design, as integrações com outros sistemas e o suporte depois da entrega. Por isso, dois orçamentos para o "mesmo site" podem ser muito distantes, e os dois podem estar corretos.</p>
+      <p>Este guia mostra o que entra nessa conta e como comparar propostas de forma justa.</p>
+
+      <h2>O que define o preço de um site?</h2>
+      <p>Seis partes formam o valor de um projeto:</p>
+      <ul>
+        <li><strong>Design:</strong> organizar o conteúdo e desenhar telas próprias exige mais trabalho do que adaptar um modelo pronto.</li>
+        <li><strong>Desenvolvimento:</strong> cada tela diferente, formulário ou área com login acrescenta horas de construção e de testes.</li>
+        <li><strong>Integrações:</strong> pagamento, CRM, ERP e WhatsApp precisam ser conectados e testados um a um.</li>
+        <li><strong>SEO técnico:</strong> velocidade, estrutura de títulos, endereços claros e dados estruturados ajudam o site a ser encontrado.</li>
+        <li><strong>Hospedagem e domínio:</strong> são custos recorrentes, que podem ou não estar na proposta.</li>
+        <li><strong>Manutenção:</strong> atualizações, cópias de segurança e ajustes continuam depois da publicação.</li>
+      </ul>
+
+      <h2>Qual tipo de site exige mais investimento?</h2>
+      <p>Em geral, quanto mais regras o site precisa seguir, maior é o trabalho:</p>
+      <table>
+        <thead><tr><th>Tipo de projeto</th><th>Complexidade</th><th>O que mais pesa no valor</th></tr></thead>
+        <tbody>
+          <tr><td>Landing page</td><td>Menor</td><td>Texto, design e formulário de uma única página</td></tr>
+          <tr><td>Site institucional</td><td>Menor a média</td><td>Número de telas diferentes e produção de conteúdo</td></tr>
+          <tr><td>E-commerce</td><td>Média a alta</td><td>Catálogo, pagamento, frete e gestão de pedidos</td></tr>
+          <tr><td>Sistema sob medida</td><td>Alta</td><td>Regras do negócio, permissões e integrações</td></tr>
+        </tbody>
+      </table>
+      <p>Veja o que entra em cada modalidade na página de <a href="/servicos">serviços</a>.</p>
+
+      <h2>O que informar para receber um orçamento preciso?</h2>
+      <ol>
+        <li>O objetivo do site: gerar contatos, vender ou apresentar a empresa.</li>
+        <li>As páginas ou funções que não podem faltar.</li>
+        <li>Os sistemas que precisam se conectar a ele.</li>
+        <li>Se textos, fotos e identidade visual já existem.</li>
+        <li>O prazo desejado e quem vai atualizar o site depois.</li>
+      </ol>
+
+      <h2>Por que o site mais barato pode sair caro?</h2>
+      <p>O valor da criação é só parte da conta. Some hospedagem, manutenção, correções e a chance de precisar refazer o projeto. Uma proposta menor pode ser ótima para um site simples, desde que esteja claro o que ficou de fora.</p>
+
+      <h2>Freelancer ou software house?</h2>
+      <p>Um bom freelancer pode atender muito bem uma landing page ou um projeto pontual. Uma software house costuma fazer mais sentido quando o site gera receita, se integra a outros sistemas ou precisa de suporte contínuo. Nos dois casos, veja trabalhos já entregues e combine por escrito como será o suporte.</p>
+
+      <h2>Como comparar duas propostas?</h2>
+      <ul>
+        <li>As duas incluem as mesmas páginas e funções?</li>
+        <li>Hospedagem, domínio e manutenção estão no valor?</li>
+        <li>O SEO técnico faz parte da entrega?</li>
+        <li>Quem fica com o código e os acessos?</li>
+        <li>O que acontece se algo parar de funcionar?</li>
+      </ul>
+      <p>Na Codelabz, cada orçamento é feito a partir do escopo do projeto. <a href="/contato">Conte o que você precisa</a> ou veja <a href="/projetos">projetos que já entregamos</a>.</p>
+    `,
+    faq: [
+      {
+        question: 'Quanto custa um site profissional em 2026?',
+        answer:
+          'Depende do escopo. O valor varia conforme a quantidade de telas, o design, as integrações e o suporte incluído. Um orçamento confiável parte da descrição do que o site precisa fazer.',
+      },
+      {
+        question: 'Quanto tempo leva para fazer um site?',
+        answer:
+          'Também depende do escopo e da rapidez com que o conteúdo é enviado e aprovado. Como exemplo, a versão final do site da Patrono Jr., feito pela Codelabz, ficou pronta em menos de duas semanas, segundo a cliente. Lojas virtuais e sistemas costumam levar mais tempo.',
+      },
+      {
+        question: 'Por que um e-commerce custa mais que um site institucional?',
+        answer:
+          'Porque, além de apresentar a empresa, ele precisa de catálogo, carrinho, pagamento, cálculo de frete e gestão de pedidos, e cada parte precisa ser integrada e testada.',
+      },
+      {
+        question: 'Existe custo depois que o site fica pronto?',
+        answer:
+          'Sim. Domínio e hospedagem são recorrentes, e a manutenção varia conforme o projeto. Pergunte antes de contratar o que já está incluído na proposta.',
+      },
+    ],
+  },
+  {
+    slug: 'agencia-de-criacao-de-sites-em-balneario-camboriu',
+    title: 'Criação de sites em Balneário Camboriú: como escolher a agência',
+    metaTitle: 'Criação de Sites em Balneário Camboriú: Como Escolher',
+    excerpt:
+      'Seis critérios para escolher uma agência de criação de sites em Balneário Camboriú e região, com as perguntas para fazer antes de contratar.',
+    date: '2026-12-30',
+    category: 'Guias',
+    readTime: '4 min',
+    author: 'Equipe Codelabz',
+    image: '/banner-blog-agencia-bc.png',
+    content: `
+      <p><strong>Para escolher uma agência de criação de sites em Balneário Camboriú, compare seis pontos: portfólio, processo, tecnologia, proposta, SEO técnico e suporte.</strong> Peça para ver sites que já estão no ar e exija o escopo por escrito antes de falar em preço.</p>
+      <p>O guia vale para empresas de Balneário Camboriú, Camboriú, Itajaí, Itapema e região. Ele foi escrito pela Codelabz, que presta esse serviço na cidade, mas os critérios servem para avaliar qualquer fornecedor, inclusive nós.</p>
+
+      <h2>O que perguntar antes de contratar?</h2>
+      <table>
+        <thead><tr><th>Critério</th><th>Pergunta</th><th>Bom sinal</th></tr></thead>
+        <tbody>
+          <tr><td>Portfólio</td><td>Posso abrir sites que vocês entregaram?</td><td>Projetos no ar, rápidos e bons no celular</td></tr>
+          <tr><td>Processo</td><td>Quais são as etapas?</td><td>Etapas claras, com momentos de aprovação</td></tr>
+          <tr><td>Tecnologia</td><td>Por que essa ferramenta?</td><td>Uma explicação ligada ao seu caso</td></tr>
+          <tr><td>Proposta</td><td>O que está e o que não está incluído?</td><td>Escopo por escrito</td></tr>
+          <tr><td>SEO técnico</td><td>Já faz parte da entrega?</td><td>Resposta direta, com itens definidos</td></tr>
+          <tr><td>Suporte</td><td>O que acontece depois da publicação?</td><td>Canal e condições combinados</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Quais erros evitar?</h2>
+      <ul>
+        <li>Escolher só pelo menor preço, sem comparar o que cada proposta inclui.</li>
+        <li>Não perguntar quem ficará com o domínio, o código e os acessos.</li>
+        <li>Deixar o SEO para depois, quando mudar a estrutura dá mais trabalho.</li>
+        <li>Começar sem definir quem vai produzir textos e fotos.</li>
+      </ul>
+
+      <h2>O que muda para uma empresa local?</h2>
+      <p>Quem procura um serviço na região costuma incluir a cidade na busca. Por isso, o site deve dizer com clareza o que a empresa faz e onde atende. Também vale manter nome, endereço e telefone iguais no site e no Perfil da Empresa no Google.</p>
+
+      <h2>Como a Codelabz trabalha em Balneário Camboriú?</h2>
+      <p>A Codelabz é uma software house de Balneário Camboriú que desenvolve sites, e-commerces e sistemas sob medida, para a região e para outros lugares do Brasil. O trabalho segue quatro etapas: descoberta, interface e protótipo, desenvolvimento e entrega.</p>
+      <p>Você pode avaliar pelos critérios acima: veja os <a href="/projetos">projetos entregues</a>, confira os <a href="/servicos">serviços</a> ou <a href="/contato">conte o que sua empresa precisa</a>. Se a dúvida for preço, leia <a href="/blog/quanto-custa-um-site-profissional-em-2026">o que define o custo de um site</a>.</p>
+    `,
+    faq: [
+      {
+        question: 'Quanto custa criar um site em Balneário Camboriú?',
+        answer:
+          'O valor varia de projeto para projeto, conforme as telas, o design, as integrações e o suporte. Peça uma proposta com o escopo por escrito para comparar fornecedores.',
+      },
+      {
+        question: 'Vale a pena contratar uma agência local?',
+        answer:
+          'Uma agência local facilita reuniões presenciais e conhece melhor a região. Mesmo assim, portfólio, processo e suporte pesam mais do que o endereço.',
+      },
+      {
+        question: 'A Codelabz atende empresas de fora de Balneário Camboriú?',
+        answer: 'Sim. A Codelabz fica em Balneário Camboriú (SC) e trabalha com clientes em todo o Brasil e no exterior.',
+      },
+    ],
+  },
   {
     slug: 'rafa-helena-arquitetura-caso-de-sucesso',
     title: 'Rafa Helena Arquitetura: um site que transforma portfólio em captação de clientes',

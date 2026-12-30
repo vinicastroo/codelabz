@@ -5,7 +5,7 @@ import { Link } from '@/i18n/navigation'
 import Image from 'next/image'
 import { ArrowLeft, ArrowRight, Calendar, Clock, Share2, Tag, User } from 'lucide-react'
 import { JsonLd } from '@/components/JsonLd'
-import { articleJsonLd, breadcrumbJsonLd, absoluteUrl, buildOpenGraph, ogImage } from '@/lib/seo'
+import { articleJsonLd, breadcrumbJsonLd, absoluteUrl, buildOpenGraph, faqJsonLd, ogImage } from '@/lib/seo'
 import type { Locale } from '@/i18n/routing'
 import { getPostBySlug, posts } from '@/data/posts'
 
@@ -100,6 +100,7 @@ export default async function BlogPost({
             datePublished: post.date,
             authorName: post.author,
           }),
+          ...(post.faq ? [faqJsonLd(post.faq)] : []),
         ]}
       />
       <div className="w-full h-[40vh] md:h-[50vh] relative overflow-hidden mb-12 bg-codelabz-dark">
@@ -147,6 +148,17 @@ export default async function BlogPost({
       <article lang="pt-BR" className="container mx-auto px-6 max-w-3xl">
         <div className="prose prose-lg max-w-none mb-16 prose-headings:font-display">
           <div dangerouslySetInnerHTML={{ __html: post.content }} />
+          {post.faq && (
+            <section>
+              <h2>Perguntas frequentes</h2>
+              {post.faq.map(({ question, answer }) => (
+                <div key={question}>
+                  <h3>{question}</h3>
+                  <p>{answer}</p>
+                </div>
+              ))}
+            </section>
+          )}
         </div>
 
         <div className="border-t border-slate-100 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
