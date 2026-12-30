@@ -2,10 +2,10 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 import Image from 'next/image'
-import Link from 'next/link'
+import { Link } from '@/i18n/navigation'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { JsonLd } from '@/components/JsonLd'
-import { breadcrumbJsonLd, buildAlternates, buildOpenGraph } from '@/lib/seo'
+import { breadcrumbJsonLd, buildAlternates, buildOpenGraph, ogImage } from '@/lib/seo'
 import type { Locale } from '@/i18n/routing'
 import { getProjectBySlug, projects } from '@/data/projects'
 import { ProjectCard } from '../../../Components/project-card'
@@ -40,7 +40,7 @@ export async function generateMetadata({
       path: `/projetos/${project.slug}`,
       title,
       description,
-      images: [{ url: project.image, width: 1200, height: 630 }],
+      images: [ogImage(project.image)],
     }),
     twitter: {
       card: 'summary_large_image',
@@ -145,7 +145,7 @@ export default async function ProjetoDetalhePage({
         </div>
       </header>
 
-      <main className="bg-codelabz-light">
+      <div className="bg-codelabz-light">
         <div className="container relative z-10 mx-auto -mt-24 px-6 lg:-mt-32">
           <figure className="mx-auto max-w-6xl overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white shadow-[0_35px_100px_rgba(2,29,63,0.2)] lg:rounded-[2rem]">
             <div className="flex h-12 items-center gap-2 border-b border-slate-200 bg-white px-5">
@@ -273,7 +273,7 @@ export default async function ProjetoDetalhePage({
             </div>
           </div>
         </section>
-      </main>
+      </div>
 
       <Cta />
     </>

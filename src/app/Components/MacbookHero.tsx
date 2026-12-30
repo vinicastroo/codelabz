@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 
-const MODEL_URL = '/models/modelo.glb'
+const MODEL_URL = '/models/macbook.glb'
 const LID_NODE_NAME = 'RcexTyyhpuJYATQ'
 const SCREEN_MESH_NAME = 'tfTbkkzhxqpKRgC'
 const CHASSIS_MATERIAL_NAMES = new Set([
@@ -35,11 +35,11 @@ const CHASSIS_MATERIAL_NAMES = new Set([
 const CHASSIS_COLOR = new THREE.Color('#0b2e59')
 
 const SCREENS = [
-  '/banner-rafa.png',
-  '/banner-auros.png',
-  '/banner-patrono.png',
-  '/banner-tbmotors.png',
-  '/banner-cloock.png',
+  '/hero/banner-rafa.webp',
+  '/hero/banner-auros.webp',
+  '/hero/banner-patrono.webp',
+  '/hero/banner-tbmotors.webp',
+  '/hero/banner-cloock.webp',
 ]
 
 const OPEN_ANGLE = 0

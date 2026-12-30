@@ -1,5 +1,5 @@
 'use client'
-import Link from 'next/link'
+import { Link } from '@/i18n/navigation'
 import Image from 'next/image'
 import { ArrowRight, Calendar, Clock, Tag } from 'lucide-react'
 import { motion } from 'framer-motion'

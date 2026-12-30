@@ -1,6 +1,6 @@
 'use client'
 import { ArrowRight, BrainCircuit, CloudCog, Globe, PanelsTopLeft, PlugZap, ShoppingCart, Workflow } from 'lucide-react'
-import Link from 'next/link'
+import { Link } from '@/i18n/navigation'
 import { ServiceCard } from './service-card'
 import { useTranslations } from 'next-intl'
 

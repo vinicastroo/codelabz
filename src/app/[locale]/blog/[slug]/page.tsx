@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
-import Link from 'next/link'
+import { Link } from '@/i18n/navigation'
 import Image from 'next/image'
 import { ArrowLeft, ArrowRight, Calendar, Clock, Share2, Tag, User } from 'lucide-react'
 import { JsonLd } from '@/components/JsonLd'
-import { articleJsonLd, breadcrumbJsonLd, buildAlternates, buildOpenGraph } from '@/lib/seo'
+import { articleJsonLd, breadcrumbJsonLd, absoluteUrl, buildOpenGraph, ogImage } from '@/lib/seo'
 import type { Locale } from '@/i18n/routing'
 import { getPostBySlug, posts } from '@/data/posts'
 
@@ -38,13 +38,14 @@ export async function generateMetadata({
   return {
     title: `${seoTitle} | Codelabz`,
     description: post.excerpt,
-    alternates: buildAlternates(locale, `/blog/${post.slug}`),
+    // Os posts só existem em português: /en/blog/* aponta para a versão original.
+    alternates: { canonical: absoluteUrl('pt', `/blog/${post.slug}`) },
     openGraph: buildOpenGraph({
-      locale,
+      locale: 'pt',
       path: `/blog/${post.slug}`,
       title: seoTitle,
       description: post.excerpt,
-      images: [{ url: post.image, width: 1200, height: 630 }],
+      images: [ogImage(post.image)],
       type: 'article',
     }),
     twitter: {
@@ -69,13 +70,20 @@ export default async function BlogPost({
 
   const bc = await getTranslations({ locale, namespace: 'menu' })
 
+  const postUrl = absoluteUrl('pt', `/blog/${post.slug}`)
+  const shareLinks = [
+    { label: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(postUrl)}`, hover: 'hover:bg-[#1877F2]' },
+    { label: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(postUrl)}`, hover: 'hover:bg-[#0A66C2]' },
+    { label: 'WhatsApp', href: `https://wa.me/?text=${encodeURIComponent(`${post.title} ${postUrl}`)}`, hover: 'hover:bg-[#25D366]' },
+  ]
+
   const moreArticles = posts
     .filter((p) => p.slug !== post.slug)
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
     .slice(0, 3)
 
   return (
-    <main className="bg-white min-h-screen pb-20">
+    <div className="bg-white min-h-screen pb-20">
       <JsonLd
         data={[
           breadcrumbJsonLd(locale, [
@@ -84,7 +92,7 @@ export default async function BlogPost({
             { name: post.title, path: `/blog/${post.slug}` },
           ]),
           articleJsonLd({
-            locale,
+            locale: 'pt',
             slug: post.slug,
             title: post.title,
             description: post.excerpt,
@@ -136,7 +144,7 @@ export default async function BlogPost({
         </div>
       </div>
 
-      <article className="container mx-auto px-6 max-w-3xl">
+      <article lang="pt-BR" className="container mx-auto px-6 max-w-3xl">
         <div className="prose prose-lg max-w-none mb-16 prose-headings:font-display">
           <div dangerouslySetInnerHTML={{ __html: post.content }} />
         </div>
@@ -146,15 +154,17 @@ export default async function BlogPost({
             {locale === 'pt' ? 'Gostou deste artigo? Compartilhe:' : 'Liked this article? Share it:'}
           </div>
           <div className="flex gap-4">
-            <button className="flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-50 hover:bg-[#1877F2] hover:text-white text-slate-600 transition-all font-medium text-sm">
-              <Share2 size={16} /> Facebook
-            </button>
-            <button className="flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-50 hover:bg-[#0A66C2] hover:text-white text-slate-600 transition-all font-medium text-sm">
-              <Share2 size={16} /> LinkedIn
-            </button>
-            <button className="flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-50 hover:bg-[#25D366] hover:text-white text-slate-600 transition-all font-medium text-sm">
-              <Share2 size={16} /> WhatsApp
-            </button>
+            {shareLinks.map(({ label, href, hover }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-50 ${hover} hover:text-white text-slate-600 transition-all font-medium text-sm`}
+              >
+                <Share2 size={16} /> {label}
+              </a>
+            ))}
           </div>
         </div>
       </article>
@@ -198,6 +208,6 @@ export default async function BlogPost({
           </div>
         </section>
       )}
-    </main>
+    </div>
   )
 }

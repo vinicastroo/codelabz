@@ -1,65 +1,35 @@
 import type { MetadataRoute } from 'next'
-import { absoluteUrl } from '@/lib/seo'
+import { absoluteUrl, buildAlternates } from '@/lib/seo'
 import { routing } from '@/i18n/routing'
 import { projects } from '@/data/projects'
 import { posts } from '@/data/posts'
 
+/**
+ * Só os posts têm data real de alteração. As outras páginas ficam sem
+ * `lastModified`: uma data que muda a cada build faz o Google ignorar o campo.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date()
-  const entries: MetadataRoute.Sitemap = []
+  const paths = [
+    '/',
+    '/servicos',
+    '/projetos',
+    '/contato',
+    '/blog',
+    ...projects.map((project) => `/projetos/${project.slug}`),
+  ]
 
-  for (const locale of routing.locales) {
-    entries.push(
-      {
-        url: absoluteUrl(locale, '/'),
-        lastModified: now,
-        changeFrequency: 'weekly',
-        priority: 1,
-      },
-      {
-        url: absoluteUrl(locale, '/servicos'),
-        lastModified: now,
-        changeFrequency: 'monthly',
-        priority: 0.8,
-      },
-      {
-        url: absoluteUrl(locale, '/projetos'),
-        lastModified: now,
-        changeFrequency: 'weekly',
-        priority: 0.8,
-      },
-      {
-        url: absoluteUrl(locale, '/contato'),
-        lastModified: now,
-        changeFrequency: 'yearly',
-        priority: 0.6,
-      },
-      {
-        url: absoluteUrl(locale, '/blog'),
-        lastModified: now,
-        changeFrequency: 'weekly',
-        priority: 0.8,
-      },
-    )
+  const pages = routing.locales.flatMap((locale) =>
+    paths.map((path) => ({
+      url: absoluteUrl(locale, path),
+      alternates: { languages: buildAlternates(locale, path).languages },
+    })),
+  )
 
-    for (const project of projects) {
-      entries.push({
-        url: absoluteUrl(locale, `/projetos/${project.slug}`),
-        lastModified: now,
-        changeFrequency: 'monthly',
-        priority: 0.6,
-      })
-    }
+  // Os posts só existem em português.
+  const articles = posts.map((post) => ({
+    url: absoluteUrl('pt', `/blog/${post.slug}`),
+    lastModified: new Date(post.date),
+  }))
 
-    for (const post of posts) {
-      entries.push({
-        url: absoluteUrl(locale, `/blog/${post.slug}`),
-        lastModified: new Date(post.date),
-        changeFrequency: 'monthly',
-        priority: 0.7,
-      })
-    }
-  }
-
-  return entries
+  return [...pages, ...articles]
 }
